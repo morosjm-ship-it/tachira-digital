@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Táchira Digital Store | Catálogo Oficial</title>
   
-  <!-- FAVICON CON TU ISOTIPO -->
   <link rel="icon" type="image/png" href="../assets/isotipo_TD.png">
   
   <script src="https://tailwindcss.com"></script>
@@ -27,7 +26,6 @@
   <header class="bg-carbon border-b border-slate-800 sticky top-0 z-40 shadow-md">
     <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
       
-      <!-- LOGOTIPO (Regresa al directorio principal) -->
       <a href="../index.html" class="flex items-center space-x-2.5">
         <img src="../assets/logotipo_TD.png" alt="Táchira Digital" class="h-10 w-auto object-contain">
         <span class="bg-corporate-yellow text-carbon text-[10px] font-black uppercase px-2 py-0.5 rounded-md tracking-wider">Store</span>
@@ -41,7 +39,7 @@
     </div>
   </header>
 
-  <!-- HERO SECTION STORE -->
+  <!-- HERO SECTION -->
   <section class="bg-gradient-to-br from-carbon via-slate-custom to-carbon py-14 px-4 text-center border-b border-slate-800">
     <div class="max-w-3xl mx-auto space-y-5">
       <span class="bg-corporate-yellow/10 text-corporate-yellow font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full border border-corporate-yellow/30 inline-block shadow-inner">
@@ -54,7 +52,6 @@
         Productos seleccionados al mejor precio. Elige lo que buscas y pídelo directo a nuestro WhatsApp.
       </p>
       
-      <!-- BUSCADOR -->
       <div class="bg-slate-custom p-2 rounded-2xl shadow-2xl flex flex-col sm:flex-row gap-2 max-w-xl mx-auto border border-slate-700">
         <input id="searchInput" type="text" onkeyup="filterProducts()" placeholder="¿Qué producto buscas hoy?..." class="flex-1 px-4 py-3 rounded-xl bg-carbon text-white placeholder-slate-400 text-sm focus:outline-none border border-slate-800">
         <button onclick="filterProducts()" class="bg-corporate-yellow hover:bg-yellow-400 text-carbon font-black px-6 py-3 rounded-xl text-sm transition shadow-sm">
@@ -67,13 +64,11 @@
   <!-- CATÁLOGO -->
   <main class="max-w-6xl mx-auto px-4 py-10 flex-1 w-full">
     
-    <!-- CATEGORÍAS -->
     <div class="mb-8">
       <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Categorías</h3>
       <div class="flex flex-wrap gap-2" id="categoryContainer"></div>
     </div>
 
-    <!-- TÍTULO RESULTADOS -->
     <div class="flex justify-between items-end mb-6">
       <div>
         <h2 class="text-xl sm:text-2xl font-black text-white">Productos Disponibles</h2>
@@ -82,7 +77,6 @@
       <span class="text-xs font-bold bg-slate-custom text-corporate-yellow px-3 py-1 rounded-lg border border-slate-700" id="productCount">0 productos</span>
     </div>
 
-    <!-- GRID DE PRODUCTOS -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="productGrid"></div>
 
   </main>
@@ -132,7 +126,6 @@
   <script>
     const STORE_WHATSAPP = "584247393501";
 
-    // EDITA AQUÍ TUS PRODUCTOS REALES
     const products = [
       {
         id: "audifonos-pro",
@@ -192,7 +185,11 @@
         return `
           <div class="bg-slate-custom rounded-2xl shadow-md border border-slate-700/80 overflow-hidden hover:border-corporate-yellow/50 transition flex flex-col justify-between">
             <div>
-              <div class="h-48 bg-slate-800 relative overflow-hidden">
+              <div class="h-48 bg-slate-800 relative overflow-hidden cursor-pointer" onclick="openModal('${p.id}')">
                 <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
                 ${badgeHTML}
-
+                <span class="absolute top-3 left-3 bg-carbon/90 backdrop-blur-md text-slate-200 text-[10px] font-bold px-2.5 py-0.5 rounded-md border border-slate-700">
+                  ${p.category}
+                </span>
+              </div>
+              <div class="p-5 space-y-2">
