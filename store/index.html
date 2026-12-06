@@ -106,8 +106,11 @@
     </div>
   </div>
 
-  <script>
+    <script>
     const STORE_WHATSAPP = "584247393501";
+    const SLASH = String.fromCharCode(47);
+    const WA_BASE = "https:" + SLASH + SLASH + "wa.me" + SLASH + STORE_WHATSAPP + "?text=";
+
     const products = [
       {
         id: "audifonos-pro",
@@ -222,9 +225,8 @@
         detailBtn.innerText = "Ver detalles";
         detailBtn.onclick = () => openModal(p.id);
 
-        const slash = String.fromCharCode(47);
-        waBtn.href = "https:" + slash + slash + "wa.me" + slash + STORE_WHATSAPP + "?text=" + msg;
-
+        const waBtn = document.createElement("a");
+        waBtn.href = WA_BASE + msg;
         waBtn.target = "_blank";
         waBtn.className = "block w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-sm";
         waBtn.innerText = "Pedir por WhatsApp";
@@ -254,7 +256,7 @@
       document.getElementById("modalDescription").innerText = item.description;
       document.getElementById("modalImg").src = item.image;
       const msg = encodeURIComponent("Hola Táchira Digital, quiero comprar: *" + item.name + "* (" + item.price + "). ¿Me indican disponibilidad?");
-      document.getElementById("modalBuyBtn").href = "https:" + slash + slash + "wa.me" + slash + STORE_WHATSAPP + "?text=" + msg;
+      document.getElementById("modalBuyBtn").href = WA_BASE + msg;
       document.getElementById("productModal").classList.remove("hidden");
     }
 
@@ -267,5 +269,8 @@
       renderProducts(products);
     };
   </script>
+</body>
+</html>
+
 </body>
 </html>
