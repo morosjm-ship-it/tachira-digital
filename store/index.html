@@ -130,12 +130,13 @@
     </div>
   </div>
     <script>
-        const STORE_WHATSAPP = "584247393501";
+          <script>
+    const STORE_WHATSAPP = "584247393501";
     const SLASH = String.fromCharCode(47);
     const WA_BASE = "https:" + SLASH + SLASH + "wa.me" + SLASH + STORE_WHATSAPP + "?text=";
-    const BCV_API = "https:" + SLASH + SLASH + "dolarapi.com" + SLASH + "v1" + SLASH + "dolares" + SLASH + "oficial";
+    const BCV_API = "https:" + SLASH + SLASH + "https://dolarapi.com" + SLASH + "v1" + SLASH + "dolares" + SLASH + "oficial";
 
-    // Tasa manual de respaldo (por si la API tarda en responder)
+    // Tasa de respaldo por si la API tarda en responder
     let bcvRate = 936.35;
 
     const products = [
@@ -147,12 +148,60 @@
         price: "$25.00",
         promo: "Oferta: 2 x $42.00",
         badge: "🔥 Combo 2 x $42",
-        images: ["../assets/Linterna_1.png", "../assets/Linterna_2.jpg", "../assets/Linterna_3.png", "../assets/Linterna_4.jpg"],
+        images: [
+          "../assets/Linterna_1.png",
+          "../assets/Linterna_2.jpg",
+          "../assets/Linterna_3.png",
+          "../assets/Linterna_4.jpg"
+        ],
         description: "• Solución ideal para emergencias, apagones y viajes.\n• Doble función de iluminación (Frontal + Panel Lateral).\n• Luz eficiente de 3 W con batería recargable vía USB.\n• Diseño ergonómico con agarre texturizado y operación sencilla con botón pulsador."
+      },
+      {
+        id: "mini-ups-10400mah",
+        name: "Mini UPS 10400mAh Respaldo WiFi",
+        category: "Hogar",
+        priceNum: 51.00,
+        price: "$51.00",
+        promo: "Oferta: 2 x $90.00",
+        badge: "⚡ Anti-Apagones",
+        images: [
+          "../assets/UPS_1.png",
+          "../assets/UPS_2.png"
+        ],
+        description: "• Capacidad disponible: 10.400 mAh.\n• Salidas de 5V, 9V y 12V.\n• Puertos LAN y PoE de 15V/24V y puerto USB.\n• Respaldo de energía continuo para routers WiFi, módems, teléfonos y cámaras de seguridad."
+      },
+      {
+        id: "auricular-bluetooth-bt12c",
+        name: "Auricular Bluetooth 5.3 para Casco de Moto BT12C con Micrófono",
+        category: "Accesorio de moto",
+        priceNum: 27.12,
+        price: "$27.12",
+        promo: "",
+        badge: "🏍️ Bluetooth 5.3",
+        images: [
+          "../assets/auricular_1.png",
+          "../assets/auricular_2.jpg"
+        ],
+        description: "• Diseñado para ofrecer practicidad y conectividad segura durante tus recorridos.\n• Tecnología Bluetooth 5.3, dos altavoces estéreo y micrófono flexible.\n• Controles integrados e iluminación LED azul.\n• Diseño compacto que incluye accesorios de instalación para cascos compatibles y cable de carga."
+      },
+      {
+        id: "resveratrol-platinum-3000mg",
+        name: "Resveratrol Platinum 3000mg",
+        category: "Belleza y Salud",
+        priceNum: 28.30,
+        price: "$28.30",
+        promo: "",
+        badge: "✨ Antioxidante",
+        images: [
+          "../assets/resveratrol_1.png",
+          "../assets/resveratrol_2.png",
+          "../assets/resveratrol_3.png"
+        ],
+        description: "• Propiedades antioxidantes: ayuda a combatir los radicales libres y el envejecimiento celular.\n• Salud cardiovascular: contribuye al equilibrio del colesterol (LDL/HDL) y la función del corazón.\n• Protección cerebral y efecto antiinflamatorio general.\n• Apoya la vitalidad, energía y longevidad."
       }
     ];
 
-    const categories = ["Todos", "Hogar", "Tecnología", "Vehículos", "Accesorios"];
+    const categories = ["Todos", "Hogar", "Accesorio de moto", "Belleza y Salud"];
     let selectedCategory = "Todos";
 
     function formatBs(usdAmount) {
@@ -356,6 +405,10 @@
       renderProducts(products);
       fetchBCVRate();
     };
+  </script>
+</body>
+</html>
+
    </script>
 </body>
 </html>
