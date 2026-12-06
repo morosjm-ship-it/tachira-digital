@@ -133,10 +133,37 @@
     const STORE_WHATSAPP = "584247393501";
     const SLASH = String.fromCharCode(47);
     const WA_BASE = "https:" + SLASH + SLASH + "wa.me" + SLASH + STORE_WHATSAPP + "?text=";
+        const STORE_WHATSAPP = "584247393501";
+    const SLASH = String.fromCharCode(47);
+    const WA_BASE = "https:" + SLASH + SLASH + "wa.me" + SLASH + STORE_WHATSAPP + "?text=";
+    
+    // API abierta de DolarApi Venezuela (Tasa Oficial BCV)
     const BCV_API = "https:" + SLASH + SLASH + "https://dolarapi.com" + SLASH + "v1" + SLASH + "dolares" + SLASH + "oficial";
 
-    // Tasa de respaldo (por si la API externa tarda en responder)
-    let bcvRate = 50.00;
+    // Tasa manual de respaldo (por si la API tarda en responder)
+    let bcvRate = 936.35;
+
+    async function fetchBCVRate() {
+      const display = document.getElementById("bcvRateDisplay");
+      try {
+        const res = await fetch(BCV_API);
+        const data = await res.json();
+        if (data && data.promedio) {
+          bcvRate = parseFloat(data.promedio);
+          let fechaTexto = "";
+          if (data.fechaActualizacion) {
+            const fecha = new Date(data.fechaActualizacion);
+            fechaTexto = " (" + fecha.toLocaleDateString("es-VE", { day: "2-digit", month: "2-digit" }) + ")";
+          }
+          display.innerText = "Bs. " + bcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " / $" + fechaTexto;
+        } else {
+          display.innerText = "Bs. " + bcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " / $";
+        }
+      } catch (e) {
+        display.innerText = "Bs. " + bcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " / $";
+      }
+      renderProducts(getFilteredProducts());
+    }
 
     const products = [
       {
