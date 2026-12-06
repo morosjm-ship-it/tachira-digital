@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Táchira Digital Store | Catálogo Oficial</title>
-  
   <link rel="icon" type="image/png" href="../assets/isotipo_TD.png">
-  
   <script src="https://tailwindcss.com"></script>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -22,15 +20,12 @@
 </head>
 <body class="bg-carbon text-white antialiased min-h-screen flex flex-col">
 
-  <!-- NAVBAR -->
   <header class="bg-carbon border-b border-slate-800 sticky top-0 z-40 shadow-md">
     <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
-      
       <a href="../index.html" class="flex items-center space-x-2.5">
         <img src="../assets/logotipo_TD.png" alt="Táchira Digital" class="h-10 w-auto object-contain">
         <span class="bg-corporate-yellow text-carbon text-[10px] font-black uppercase px-2 py-0.5 rounded-md tracking-wider">Store</span>
       </a>
-
       <div class="flex items-center gap-3">
         <a href="../index.html" class="text-slate-300 hover:text-corporate-yellow font-bold text-xs sm:text-sm transition bg-slate-custom px-3.5 py-2 rounded-xl border border-slate-700">
           ← Volver al Directorio
@@ -39,7 +34,6 @@
     </div>
   </header>
 
-  <!-- HERO SECTION -->
   <section class="bg-gradient-to-br from-carbon via-slate-custom to-carbon py-14 px-4 text-center border-b border-slate-800">
     <div class="max-w-3xl mx-auto space-y-5">
       <span class="bg-corporate-yellow/10 text-corporate-yellow font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full border border-corporate-yellow/30 inline-block shadow-inner">
@@ -51,7 +45,6 @@
       <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto font-normal">
         Productos seleccionados al mejor precio. Elige lo que buscas y pídelo directo a nuestro WhatsApp.
       </p>
-      
       <div class="bg-slate-custom p-2 rounded-2xl shadow-2xl flex flex-col sm:flex-row gap-2 max-w-xl mx-auto border border-slate-700">
         <input id="searchInput" type="text" onkeyup="filterProducts()" placeholder="¿Qué producto buscas hoy?..." class="flex-1 px-4 py-3 rounded-xl bg-carbon text-white placeholder-slate-400 text-sm focus:outline-none border border-slate-800">
         <button onclick="filterProducts()" class="bg-corporate-yellow hover:bg-yellow-400 text-carbon font-black px-6 py-3 rounded-xl text-sm transition shadow-sm">
@@ -61,14 +54,11 @@
     </div>
   </section>
 
-  <!-- CATÁLOGO -->
   <main class="max-w-6xl mx-auto px-4 py-10 flex-1 w-full">
-    
     <div class="mb-8">
       <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Categorías</h3>
       <div class="flex flex-wrap gap-2" id="categoryContainer"></div>
     </div>
-
     <div class="flex justify-between items-end mb-6">
       <div>
         <h2 class="text-xl sm:text-2xl font-black text-white">Productos Disponibles</h2>
@@ -76,45 +66,35 @@
       </div>
       <span class="text-xs font-bold bg-slate-custom text-corporate-yellow px-3 py-1 rounded-lg border border-slate-700" id="productCount">0 productos</span>
     </div>
-
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="productGrid"></div>
-
   </main>
 
-  <!-- FOOTER -->
   <footer class="bg-carbon text-slate-500 py-8 px-4 text-center text-xs border-t border-slate-900">
     <p>© 2026 Táchira Digital Store — Compra seguro, compra local.</p>
   </footer>
-
-  <!-- MODAL DETALLE DEL PRODUCTO -->
   <div id="productModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-slate-custom w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col border border-slate-700 text-white">
       <div class="p-4 bg-carbon border-b border-slate-700 flex justify-between items-center">
         <span class="text-xs font-bold text-corporate-yellow uppercase tracking-wider" id="modalCategory">Categoría</span>
         <button onclick="closeModal()" class="text-slate-400 hover:text-white font-bold p-1 rounded-lg text-lg">✕</button>
       </div>
-
       <div class="h-60 w-full bg-slate-800 overflow-hidden relative">
         <img id="modalImg" src="" alt="Producto" class="w-full h-full object-cover">
       </div>
-
       <div class="p-6 space-y-4 overflow-y-auto flex-1">
         <div class="flex justify-between items-start gap-4">
           <h2 class="text-xl font-black text-white leading-tight" id="modalTitle">Nombre</h2>
           <span class="text-2xl font-black text-corporate-yellow flex-shrink-0" id="modalPrice">$0.00</span>
         </div>
-
         <div class="bg-carbon p-3.5 rounded-2xl border border-slate-800 space-y-1 text-xs">
           <p class="text-emerald-400 font-semibold">✅ Disponible para entrega / envío</p>
           <p class="text-slate-300">💳 <strong>Pagos:</strong> Pago Móvil, Zelle, Binance, Efectivo ($ / COP)</p>
         </div>
-
         <div>
           <h3 class="font-bold text-sm text-white mb-1">Descripción</h3>
           <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" id="modalDescription">--</p>
         </div>
       </div>
-
       <div class="p-4 border-t border-slate-700 bg-carbon">
         <a id="modalBuyBtn" href="#" target="_blank" class="block w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg">
           Pedir por WhatsApp
@@ -125,7 +105,6 @@
 
   <script>
     const STORE_WHATSAPP = "584247393501";
-
     const products = [
       {
         id: "audifonos-pro",
@@ -161,35 +140,128 @@
 
     function renderCategories() {
       const container = document.getElementById("categoryContainer");
-      container.innerHTML = categories.map(cat => {
-        const isActive = cat === selectedCategory;
-        const activeClass = isActive ? "bg-corporate-yellow text-carbon font-black shadow-md" : "bg-slate-custom text-slate-300 hover:bg-slate-800 border border-slate-700";
-        return `<button onclick="selectCategory('${cat}')" class="px-4 py-1.5 rounded-xl text-xs transition ${activeClass}">${cat}</button>`;
-      }).join('');
+      container.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.innerText = cat;
+        btn.className = cat === selectedCategory 
+          ? "px-4 py-1.5 rounded-xl text-xs transition bg-corporate-yellow text-carbon font-black shadow-md"
+          : "px-4 py-1.5 rounded-xl text-xs transition bg-slate-custom text-slate-300 hover:bg-slate-800 border border-slate-700";
+        btn.onclick = () => { selectedCategory = cat; renderCategories(); filterProducts(); };
+        container.appendChild(btn);
+      });
     }
 
     function renderProducts(data) {
       const grid = document.getElementById("productGrid");
-      const countEl = document.getElementById("productCount");
-      countEl.innerText = `${data.length} productos`;
+      document.getElementById("productCount").innerText = data.length + " productos";
+      grid.innerHTML = "";
 
       if (data.length === 0) {
-        grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400"><p class="text-base font-semibold">No encontramos productos.</p></div>`;
+        grid.innerHTML = '<div class="col-span-full text-center py-12 text-slate-400"><p class="text-base font-semibold">No encontramos productos.</p></div>';
         return;
       }
 
-      grid.innerHTML = data.map(p => {
-        const msg = encodeURIComponent(`Hola Táchira Digital, me interesa comprar este producto de la tienda: *${p.name}* (${p.price})`);
-        const badgeHTML = p.badge ? `<span class="absolute top-3 right-3 bg-corporate-yellow text-carbon text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-md">${p.badge}</span>` : '';
+      data.forEach(p => {
+        const msg = encodeURIComponent("Hola Táchira Digital, me interesa comprar: *" + p.name + "* (" + p.price + ")");
+        const card = document.createElement("div");
+        card.className = "bg-slate-custom rounded-2xl shadow-md border border-slate-700/80 overflow-hidden hover:border-corporate-yellow/50 transition flex flex-col justify-between";
+        
+        const topDiv = document.createElement("div");
+        const imgBox = document.createElement("div");
+        imgBox.className = "h-48 bg-slate-800 relative overflow-hidden cursor-pointer";
+        imgBox.onclick = () => openModal(p.id);
 
-        return `
-          <div class="bg-slate-custom rounded-2xl shadow-md border border-slate-700/80 overflow-hidden hover:border-corporate-yellow/50 transition flex flex-col justify-between">
-            <div>
-              <div class="h-48 bg-slate-800 relative overflow-hidden cursor-pointer" onclick="openModal('${p.id}')">
-                <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover">
-                ${badgeHTML}
-                <span class="absolute top-3 left-3 bg-carbon/90 backdrop-blur-md text-slate-200 text-[10px] font-bold px-2.5 py-0.5 rounded-md border border-slate-700">
-                  ${p.category}
-                </span>
-              </div>
-              <div class="p-5 space-y-2">
+        const img = document.createElement("img");
+        img.src = p.image;
+        img.alt = p.name;
+        img.className = "w-full h-full object-cover";
+        imgBox.appendChild(img);
+
+        if (p.badge) {
+          const badge = document.createElement("span");
+          badge.className = "absolute top-3 right-3 bg-corporate-yellow text-carbon text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider shadow-md";
+          badge.innerText = p.badge;
+          imgBox.appendChild(badge);
+        }
+
+        const catBadge = document.createElement("span");
+        catBadge.className = "absolute top-3 left-3 bg-carbon/90 backdrop-blur-md text-slate-200 text-[10px] font-bold px-2.5 py-0.5 rounded-md border border-slate-700";
+        catBadge.innerText = p.category;
+        imgBox.appendChild(catBadge);
+
+        const infoDiv = document.createElement("div");
+        infoDiv.className = "p-5 space-y-2";
+        
+        const title = document.createElement("h3");
+        title.className = "font-black text-base text-white leading-snug";
+        title.innerText = p.name;
+
+        const desc = document.createElement("p");
+        desc.className = "text-xs text-slate-400 line-clamp-2";
+        desc.innerText = p.description;
+
+        const priceWrap = document.createElement("div");
+        priceWrap.className = "pt-2";
+        const priceSpan = document.createElement("span");
+        priceSpan.className = "text-xl font-black text-corporate-yellow";
+        priceSpan.innerText = p.price;
+        priceWrap.appendChild(priceSpan);
+
+        infoDiv.append(title, desc, priceWrap);
+        topDiv.append(imgBox, infoDiv);
+
+        const btnBox = document.createElement("div");
+        btnBox.className = "p-5 pt-0 space-y-2";
+
+        const detailBtn = document.createElement("button");
+        detailBtn.className = "w-full text-center bg-carbon hover:bg-slate-900 text-slate-200 font-semibold py-2.5 rounded-xl text-xs transition border border-slate-700";
+        detailBtn.innerText = "Ver detalles";
+        detailBtn.onclick = () => openModal(p.id);
+
+        const waBtn = document.createElement("a");
+        waBtn.href = "https://wa.me" + STORE_WHATSAPP + "?text=" + msg;
+        waBtn.target = "_blank";
+        waBtn.className = "block w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-sm";
+        waBtn.innerText = "Pedir por WhatsApp";
+
+        btnBox.append(detailBtn, waBtn);
+        card.append(topDiv, btnBox);
+        grid.appendChild(card);
+      });
+    }
+
+    function filterProducts() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = products.filter(p => {
+        const matchesCategory = selectedCategory === "Todos" || p.category === selectedCategory;
+        const matchesQuery = p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query);
+        return matchesCategory && matchesQuery;
+      });
+      renderProducts(filtered);
+    }
+
+    function openModal(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      document.getElementById("modalCategory").innerText = item.category;
+      document.getElementById("modalTitle").innerText = item.name;
+      document.getElementById("modalPrice").innerText = item.price;
+      document.getElementById("modalDescription").innerText = item.description;
+      document.getElementById("modalImg").src = item.image;
+      const msg = encodeURIComponent("Hola Táchira Digital, quiero comprar: *" + item.name + "* (" + item.price + "). ¿Me indican disponibilidad?");
+      document.getElementById("modalBuyBtn").href = "https://wa.me" + STORE_WHATSAPP + "?text=" + msg;
+      document.getElementById("productModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("productModal").classList.add("hidden");
+    }
+
+    window.onload = function() {
+      renderCategories();
+      renderProducts(products);
+    };
+  </script>
+</body>
+</html>
