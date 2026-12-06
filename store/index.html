@@ -23,6 +23,18 @@
 </head>
 <body class="bg-carbon text-white antialiased min-h-screen flex flex-col">
 
+  <!-- MONITOR TASA BCV -->
+  <div class="bg-slate-900 border-b border-slate-800 text-xs py-2 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-slate-300 font-medium">Tasa Oficial BCV:</span>
+        <span id="bcvRateDisplay" class="font-black text-corporate-yellow">Cargando...</span>
+      </div>
+      <span class="text-[11px] text-slate-400">Precios calculados automáticamente a tasa oficial del día</span>
+    </div>
+  </div>
+
   <header class="bg-carbon border-b border-slate-800 sticky top-0 z-40 shadow-md">
     <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between">
       <a href="../index.html" class="flex items-center space-x-2.5">
@@ -94,10 +106,12 @@
       <div class="p-6 space-y-4 overflow-y-auto flex-1">
         <div class="flex justify-between items-start gap-4">
           <h2 class="text-xl font-black text-white leading-tight" id="modalTitle">Nombre</h2>
-          <div class="text-right flex-shrink-0">
+                    <div class="text-right flex-shrink-0">
             <span class="text-2xl font-black text-corporate-yellow block" id="modalPrice">$0.00</span>
-            <span class="text-xs font-bold text-emerald-400 block" id="modalPromo"></span>
+            <span class="text-xs font-bold text-slate-300 block" id="modalPriceBs">Bs. 0,00</span>
+            <span class="text-xs font-bold text-emerald-400 block mt-0.5" id="modalPromo"></span>
           </div>
+
         </div>
         <div class="bg-carbon p-3.5 rounded-2xl border border-slate-800 space-y-1 text-xs">
           <p class="text-emerald-400 font-semibold">✅ Disponible para entrega / envío (Pago al recibir)</p>
