@@ -129,20 +129,24 @@
       </div>
     </div>
   </div>
-  <script>
-    const STORE_WHATSAPP = "584247393501";
+      const STORE_WHATSAPP = "584247393501";
     const SLASH = String.fromCharCode(47);
     const WA_BASE = "https:" + SLASH + SLASH + "wa.me" + SLASH + STORE_WHATSAPP + "?text=";
+    const BCV_API = "https:" + SLASH + SLASH + "https://dolarapi.com" + SLASH + "v1" + SLASH + "dolares" + SLASH + "oficial";
+
+    // Tasa de respaldo (por si la API externa tarda en responder)
+    let bcvRate = 50.00;
 
     const products = [
       {
         id: "linterna-martillo-4en1",
         name: "Linterna Martillo LED Táctica 4 en 1",
         category: "Hogar",
+        priceNum: 25.00,
         price: "$25.00",
         promo: "Oferta: 2 x $42.00",
         badge: "🔥 Combo 2 x $42",
-        images: ["../assets/Linterna_1.png", "../assets/Linterna_2.jpg", "../assets/Linterna_3.png", "../assets/Linterna_4.jpg"],
+        images: ["../assets/Linterna_1.png", "../assets/Linterna_2.png", "../assets/Linterna_3.png", "../assets/Linterna_4.png"],
         description: "• Solución ideal para emergencias, apagones y viajes.\n• Doble función de iluminación (Frontal + Panel Lateral).\n• Luz eficiente de 3 W con batería recargable vía USB.\n• Diseño ergonómico con agarre texturizado y operación sencilla con botón pulsador."
       }
     ];
@@ -150,6 +154,27 @@
     const categories = ["Todos", "Hogar", "Tecnología", "Vehículos", "Accesorios"];
     let selectedCategory = "Todos";
 
+    function formatBs(usdAmount) {
+      const totalBs = usdAmount * bcvRate;
+      return "Bs. " + totalBs.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    async function fetchBCVRate() {
+      const display = document.getElementById("bcvRateDisplay");
+      try {
+        const res = await fetch(BCV_API);
+        const data = await res.json();
+        if (data && data.promedio) {
+          bcvRate = parseFloat(data.promedio);
+          display.innerText = "Bs. " + bcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " / $";
+        } else {
+          display.innerText = "Bs. " + bcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " / $";
+        }
+      } catch (e) {
+        display.innerText = "Bs. " + bcvRate.toLocaleString("es-VE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " / $";
+      }
+      renderProducts(getFilteredProducts());
+    }
     function renderCategories() {
       const container = document.getElementById("categoryContainer");
       container.innerHTML = "";
@@ -164,6 +189,19 @@
       });
     }
 
+    function getFilteredProducts() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      return products.filter(p => {
+        const matchesCategory = selectedCategory === "Todos" || p.category === selectedCategory;
+        const matchesQuery = p.name.toLowerCase().indexOf(query) !== -1 || p.description.toLowerCase().indexOf(query) !== -1;
+        return matchesCategory && matchesQuery;
+      });
+    }
+
+    function filterProducts() {
+      renderProducts(getFilteredProducts());
+    }
+
     function renderProducts(data) {
       const grid = document.getElementById("productGrid");
       document.getElementById("productCount").innerText = data.length + (data.length === 1 ? " producto" : " productos");
@@ -175,7 +213,8 @@
       }
 
       data.forEach(p => {
-        const msg = encodeURIComponent("Hola Táchira Digital, me interesa comprar: *" + p.name + "* (" + p.price + (p.promo ? " / " + p.promo : "") + ")");
+        const bsText = formatBs(p.priceNum);
+        const msg = encodeURIComponent("Hola Táchira Digital, me interesa comprar: *" + p.name + "* (" + p.price + " / " + bsText + " a tasa BCV)");
         const card = document.createElement("div");
         card.className = "bg-slate-custom rounded-2xl shadow-md border border-slate-700/80 overflow-hidden hover:border-corporate-yellow/50 transition flex flex-col justify-between";
         
@@ -215,16 +254,23 @@
         desc.innerText = p.description.replace(/\n/g, " ");
 
         const priceWrap = document.createElement("div");
-        priceWrap.className = "pt-2 flex items-baseline justify-between";
+        priceWrap.className = "pt-2 flex items-end justify-between";
         
+        const priceLeft = document.createElement("div");
         const priceSpan = document.createElement("span");
-        priceSpan.className = "text-xl font-black text-corporate-yellow";
+        priceSpan.className = "text-xl font-black text-corporate-yellow block leading-none";
         priceSpan.innerText = p.price;
-        priceWrap.appendChild(priceSpan);
+        
+        const bsSpan = document.createElement("span");
+        bsSpan.className = "text-xs font-bold text-slate-300 block mt-1";
+        bsSpan.innerText = bsText + " (BCV)";
+        
+        priceLeft.append(priceSpan, bsSpan);
+        priceWrap.appendChild(priceLeft);
 
         if (p.promo) {
           const promoSpan = document.createElement("span");
-          promoSpan.className = "text-xs font-bold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/50";
+          promoSpan.className = "text-[11px] font-bold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-800/50";
           promoSpan.innerText = p.promo;
           priceWrap.appendChild(promoSpan);
         }
@@ -252,23 +298,15 @@
       });
     }
 
-    function filterProducts() {
-      const query = document.getElementById("searchInput").value.toLowerCase();
-      const filtered = products.filter(p => {
-        const matchesCategory = selectedCategory === "Todos" || p.category === selectedCategory;
-        const matchesQuery = p.name.toLowerCase().indexOf(query) !== -1 || p.description.toLowerCase().indexOf(query) !== -1;
-        return matchesCategory && matchesQuery;
-      });
-      renderProducts(filtered);
-    }
-
     function openModal(id) {
       const item = products.find(p => p.id === id);
       if (!item) return;
 
+      const bsText = formatBs(item.priceNum);
       document.getElementById("modalCategory").innerText = item.category;
       document.getElementById("modalTitle").innerText = item.name;
       document.getElementById("modalPrice").innerText = item.price;
+      document.getElementById("modalPriceBs").innerText = bsText + " (Tasa BCV)";
       document.getElementById("modalPromo").innerText = item.promo || "";
       document.getElementById("modalDescription").innerText = item.description;
 
@@ -298,7 +336,7 @@
         gallery.classList.add("hidden");
       }
 
-      const msg = encodeURIComponent("Hola Táchira Digital, quiero comprar: *" + item.name + "* (" + item.price + (item.promo ? " / " + item.promo : "") + "). ¿Me indican disponibilidad?");
+      const msg = encodeURIComponent("Hola Táchira Digital, quiero comprar: *" + item.name + "* (" + item.price + " / " + bsText + " a tasa BCV). ¿Me indican disponibilidad?");
       document.getElementById("modalBuyBtn").href = WA_BASE + msg;
       document.getElementById("productModal").classList.remove("hidden");
     }
@@ -310,7 +348,8 @@
     window.onload = function() {
       renderCategories();
       renderProducts(products);
+      fetchBCVRate();
     };
-  </script>
+   </script>
 </body>
 </html>
